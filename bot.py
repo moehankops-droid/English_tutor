@@ -22,7 +22,7 @@ from tts_service import synthesize
 
 load_dotenv()
 
-BOT_TOKEN = os.getenv("9274850434:AAHbhPqHRbZiDtM-oNvVdQLH2VbBJsEBQlE")
+BOT_TOKEN = os.getenv("BOT_TOKEN")
 groq_voice = AsyncGroq(api_key=os.getenv("GROQ_API_KEY"))
 
 bot = Bot(token=BOT_TOKEN)
