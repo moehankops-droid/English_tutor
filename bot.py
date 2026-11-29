@@ -210,10 +210,14 @@ async def main():
     app.router.add_get("/", health)
     runner = web.AppRunner(app)
     await runner.setup()
-    port = int(os.getenv("PORT", 8080))
+    
+    # Render က PORT ကို 10000 ပေးတယ်။ မရှိရင် 8080 ကို သုံးမယ်။
+    port = int(os.environ.get("PORT", 8080)) 
+    
+    # 0.0.0.0 မှာ Bind လုပ်ရမယ် (localhost မဟုတ်ဘူး)
     site = web.TCPSite(runner, "0.0.0.0", port)
     await site.start()
-    print(f"✅ HTTP server on port {port}")
+    print(f"✅ HTTP server listening on 0.0.0.0:{port}")
 
     asyncio.create_task(self_ping())
 
